@@ -26,7 +26,7 @@ const HackathonBanner = () => {
           100% { transform: translateX(-50%); }
         }
         .animate-scroll {
-          animation: scrollRightToLeft 40s linear infinite; /* SLOWED DOWN speed */
+          animation: scrollRightToLeft 80s linear infinite; /* SLOWED DOWN speed further */
           width: max-content;
         }
         .font-techglaz {
