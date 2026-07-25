@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+
 
 const HackathonBanner = () => {
   return (
@@ -19,19 +19,22 @@ const HackathonBanner = () => {
       <div className="absolute top-0 left-0 w-32 h-full bg-blue-900 skew-x-[-30deg] -translate-x-10 border-r-4 border-blue-500 z-10" />
       <div className="absolute top-0 right-0 w-32 h-full bg-blue-900 skew-x-[30deg] translate-x-10 border-l-4 border-blue-500 z-10" />
 
+      <style>{`
+        @keyframes scrollRightToLeft {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+          animation: scrollRightToLeft 20s linear infinite;
+          width: max-content;
+        }
+      `}</style>
+      
       {/* Marquee Container */}
       <div className="w-full flex overflow-hidden whitespace-nowrap z-20">
-        <motion.div
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            repeat: Infinity,
-            duration: 15,
-            ease: "linear",
-          }}
-          className="flex gap-8 md:gap-16 min-w-max"
-        >
+        <div className="flex animate-scroll transition-transform">
           {/* Repeat content for infinite effect */}
-          {[...Array(12)].map((_, i) => (
+          {[...Array(20)].map((_, i) => (
             <div key={i} className="flex items-center gap-4 text-white uppercase font-black italic tracking-widest pl-8 md:pl-16">
               <span className="text-4xl md:text-5xl drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)]">
                 TECHGLAZ <span className="text-yellow-400">HACKFEST</span> 2026
@@ -42,7 +45,7 @@ const HackathonBanner = () => {
               <span className="mx-4 text-3xl">🕸️</span>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* Spider icon at center absolute */}
