@@ -74,7 +74,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       // First run base jwt callback logic
       if (user) {
         token.id = user.id;
-        token.role = (user as any).role || "student";
+        token.role = (user as any).role || "intern";
         token.phone = (user as any).phone;
       }
 
@@ -89,10 +89,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
               fullName: user.name || "Google User",
               image: user.image || undefined,
               emailVerified: new Date().toISOString(),
-              role: "student",
+              role: "intern",
             });
             token.id = newUser.id;
-            token.role = "student";
+            token.role = "intern";
           } else {
             token.id = existingUser.id;
             token.role = existingUser.role;
@@ -110,10 +110,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
               fullName: user.name || "Google User",
               image: user.image || undefined,
               emailVerified: new Date(),
-              role: "student" as const,
+              role: "intern" as const,
             });
             token.id = newUser._id.toString();
-            token.role = "student";
+            token.role = "intern";
           } else {
             token.id = existingUser._id.toString();
             token.role = existingUser.role;

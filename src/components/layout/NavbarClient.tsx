@@ -233,7 +233,7 @@ export default function NavbarClient({ session }: NavbarClientProps) {
                           <p className="mt-0.5 truncate text-xs text-slate-500">{session.user?.email}</p>
                         </div>
 
-                        <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-350 transition-colors hover:bg-slate-850/50 hover:text-brand-blue-steel sm:text-sm">
+                        <Link href={session.user?.role === "admin" ? "/admin-dashboard" : "/dashboard"} className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-350 transition-colors hover:bg-slate-850/50 hover:text-brand-blue-steel sm:text-sm">
                           <LayoutDashboard className="h-4 w-4" />
                           Dashboard
                         </Link>

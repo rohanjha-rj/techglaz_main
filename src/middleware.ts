@@ -17,10 +17,27 @@ export default auth((req) => {
   const isAuthenticated = !!req.auth;
 
   // Protect dashboard routes
-  if (pathname.startsWith("/dashboard") && !isAuthenticated) {
-    const loginUrl = new URL("/login", req.url);
-    loginUrl.searchParams.set("callbackUrl", pathname);
-    return NextResponse.redirect(loginUrl);
+  if (pathname.startsWith("/admin-dashboard")) {
+    if (!isAuthenticated) {
+      const loginUrl = new URL("/login", req.url);
+      loginUrl.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+    if (req.auth?.user?.role !== "admin") {
+      return NextResponse.redirect(new URL("/dashboard", req.url));
+    }
+  }
+
+  if (pathname.startsWith("/dashboard") && !pathname.startsWith("/admin-dashboard")) {
+    if (!isAuthenticated) {
+      const loginUrl = new URL("/login", req.url);
+      loginUrl.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+    // Redirect admins to their specific dashboard
+    if (req.auth?.user?.role === "admin") {
+      return NextResponse.redirect(new URL("/admin-dashboard", req.url));
+    }
   }
 
   // Redirect authenticated users away from login/signup pages
@@ -35,5 +52,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login", "/signup"],
+  matcher: ["/dashboard/:path*", "/admin-dashboard/:path*", "/login", "/signup"],
 };

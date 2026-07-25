@@ -9,7 +9,7 @@ export interface IUser extends Document {
   password?: string; // null for OAuth-only users
   fullName: string;
   phone?: string;
-  role: "student" | "teacher";
+  role: "intern" | "admin";
   image?: string;
   emailVerified?: Date;
   resetPasswordToken?: string;
@@ -42,8 +42,8 @@ const UserSchema = new Schema<IUser>(
     },
     role: {
       type: String,
-      enum: ["student", "teacher"],
-      default: "student",
+      enum: ["intern", "admin"],
+      default: "intern",
     },
     image: String,
     emailVerified: Date,

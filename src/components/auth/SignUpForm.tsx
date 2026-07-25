@@ -20,7 +20,7 @@ const signUpSchema = z.object({
     .min(8, "Password must be at least 8 characters")
     .regex(/[A-Z]/, "Must contain at least one uppercase letter")
     .regex(/[0-9]/, "Must contain at least one number"),
-  role: z.enum(["student", "teacher"] as const, {
+  role: z.enum(["intern", "admin"] as const, {
     message: "Please select your role",
   }),
 });
@@ -44,7 +44,7 @@ export default function SignUpForm() {
       email: "",
       phone: "",
       password: "",
-      role: "student",
+      role: "intern",
     },
   });
 
@@ -180,8 +180,8 @@ export default function SignUpForm() {
             {...register("role")}
             className="w-full bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-blue-steel/40 transition-shadow"
           >
-            <option value="student">Student / Intern</option>
-            <option value="teacher">Faculty / Teacher</option>
+            <option value="intern">Intern</option>
+            <option value="admin">Admin</option>
           </select>
           {errors.role && <p className="text-xs font-bold text-red-650 dark:text-red-450 mt-1">{errors.role.message}</p>}
         </div>
