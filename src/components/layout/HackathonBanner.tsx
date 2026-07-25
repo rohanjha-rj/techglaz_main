@@ -51,6 +51,18 @@ const HackathonBanner = () => {
           ))}
         </div>
       </div>
+
+      {/* Apply Now Button */}
+      <div className="absolute right-4 md:right-8 z-30 flex items-center h-full pb-2 md:pb-0">
+        <a 
+          href="https://forms.gle/spd2TfBgGxAtWMny5"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#fbbf24] hover:bg-yellow-500 text-slate-900 font-extrabold uppercase px-5 py-2 text-xs md:text-sm md:px-8 md:py-3.5 rounded-full shadow-[0_0_15px_rgba(245,184,79,0.4)] transition-transform hover:scale-105 whitespace-nowrap"
+        >
+          Apply Now
+        </a>
+      </div>
     </div>
   );
 };

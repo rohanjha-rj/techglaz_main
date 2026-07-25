@@ -388,8 +388,7 @@ export default function ApplicationForm({ session }: ApplicationFormProps) {
           💳 Course Registration & Fee Payment
         </h4>
         <p className="text-sm text-slate-500 dark:text-slate-400 text-center max-w-lg leading-relaxed">
-          Please complete your course enrollment fee payment using the QR code below. <br />
-          Once paid, you <span className="font-bold text-red-500">must</span> fill out the payment confirmation form before pressing submit!
+          Please complete your course enrollment fee payment using the QR code below before pressing submit.
         </p>
         
         <div className="p-4 bg-white rounded-3xl shadow-xl border border-slate-200 flex items-center justify-center transform transition-transform hover:scale-105 duration-300">
@@ -398,18 +397,6 @@ export default function ApplicationForm({ session }: ApplicationFormProps) {
             alt="Payment QR Code for Techglaz Labs" 
             className="w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] object-cover rounded-xl border border-slate-100"
           />
-        </div>
-
-        <div className="w-full flex justify-center pt-2">
-          <a 
-            href="https://forms.gle/spd2TfBgGxAtWMny5"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-bold text-white transition-all bg-brand-blue-deep dark:bg-brand-blue-steel rounded-full hover:bg-brand-blue-steel shadow-[0_4px_14px_0_rgba(18,58,99,0.39)] hover:shadow-[0_6px_20px_rgba(18,58,99,0.23)] hover:-translate-y-0.5"
-          >
-            Upload Payment Snapshot 
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-          </a>
         </div>
       </div>
 
