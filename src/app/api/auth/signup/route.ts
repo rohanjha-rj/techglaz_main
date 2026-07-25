@@ -7,6 +7,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import dbConnect from "@/lib/mongodb";
 import User from "@/models/User";
+import Otp from "@/models/Otp";
 import { dbFallback } from "@/lib/dbFallback";
 
 const signUpSchema = z.object({
@@ -22,7 +23,8 @@ const signUpSchema = z.object({
     .min(8, "Password must be at least 8 characters")
     .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
     .regex(/[0-9]/, "Password must contain at least one number"),
-  role: z.enum(["student", "teacher"]),
+  role: z.enum(["intern", "admin"]),
+  otp: z.string().length(6, "OTP must consist of 6 digits").optional(),
 });
 
 export async function POST(request: Request) {
@@ -38,14 +40,32 @@ export async function POST(request: Request) {
       );
     }
 
-    const { fullName, email, phone, password, role } = result.data;
+    const { fullName, email, phone, password, role, otp } = result.data;
+    const normalizedEmail = email.toLowerCase();
+
+    // Verify OTP natively
+    const db = await dbConnect();
+    
+    // We enforce OTP universally unless in fallback
+    if (db && !dbFallback.isFallback) {
+      if (!otp) {
+         return NextResponse.json({ error: "Verification code is required" }, { status: 400 });
+      }
+      
+      const validOtp = await Otp.findOne({ email: normalizedEmail, otp });
+      if (!validOtp) {
+         return NextResponse.json({ error: "Invalid or expired verification code." }, { status: 400 });
+      }
+      
+      // Cleanup OTP immediately to prevent reuse
+      await Otp.deleteOne({ _id: validOtp._id });
+    }
 
     let existingUser = null;
-    const db = await dbConnect();
     if (!db || dbFallback.isFallback) {
-      existingUser = await dbFallback.findUserByEmail(email);
+      existingUser = await dbFallback.findUserByEmail(normalizedEmail);
     } else {
-      existingUser = await User.findOne({ email: email.toLowerCase() });
+      existingUser = await User.findOne({ email: normalizedEmail });
     }
 
     if (existingUser) {
@@ -63,7 +83,7 @@ export async function POST(request: Request) {
     if (!db || dbFallback.isFallback) {
       user = await dbFallback.createUser({
         fullName,
-        email: email.toLowerCase(),
+        email: normalizedEmail,
         phone: phone || undefined,
         password: hashedPassword,
         role,
@@ -71,7 +91,7 @@ export async function POST(request: Request) {
     } else {
       user = await User.create({
         fullName,
-        email: email.toLowerCase(),
+        email: normalizedEmail,
         phone: phone || undefined,
         password: hashedPassword,
         role,
@@ -81,7 +101,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: true,
-        message: "Account created successfully. You can now log in.",
+        message: "Account created securely! You can now log in.",
         userId: user._id.toString(),
       },
       { status: 201 }
