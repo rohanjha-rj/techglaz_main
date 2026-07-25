@@ -4,7 +4,7 @@ import React from "react";
 
 const HackathonBanner = () => {
   return (
-    <div className="relative w-full h-[10rem] bg-gradient-to-br from-[#0a0000] via-[#1a0000] to-[#2a0000] overflow-hidden flex items-center justify-center border-b-2 border-red-700">
+    <div className="relative w-full h-[6rem] md:h-[10rem] bg-gradient-to-br from-[#0a0000] via-[#1a0000] to-[#2a0000] overflow-hidden flex items-center justify-center border-b-2 border-red-700">
       {/* Background Dots Pattern (matching the poster's red dots) */}
       <div 
         className="absolute inset-0 opacity-40" 
@@ -25,25 +25,25 @@ const HackathonBanner = () => {
         <div className="flex animate-scroll transition-transform">
           {/* Repeat content for infinite effect */}
           {[...Array(20)].map((_, i) => (
-            <div key={i} className="flex items-center gap-6 text-white tracking-widest pl-12 md:pl-24">
-              <span className="text-4xl md:text-5xl font-techglaz font-black italic drop-shadow-[0_4px_8px_rgba(255,0,0,0.6)]">
+            <div key={i} className="flex items-center gap-4 md:gap-6 text-white tracking-widest pl-8 md:pl-24">
+              <span className="text-3xl md:text-5xl font-techglaz font-black italic drop-shadow-[0_4px_8px_rgba(255,0,0,0.6)]">
                 TECHGLAZ
               </span>
-              <span className="text-5xl md:text-7xl font-hackfest text-white drop-shadow-[0_0px_10px_rgba(255,255,255,0.2)] transform -rotate-2">
+              <span className="text-4xl md:text-7xl font-hackfest text-white drop-shadow-[0_0px_10px_rgba(255,255,255,0.2)] transform -rotate-2">
                 HACKFEST <span className="text-red-500">2026</span>
               </span>
-              <div className="flex flex-col ml-4 justify-center">
-                <span className="text-xl md:text-2xl text-gray-200 font-techglaz font-bold uppercase tracking-widest leading-none drop-shadow-md">
+              <div className="flex flex-col ml-2 md:ml-4 justify-center">
+                <span className="text-lg md:text-2xl text-gray-200 font-techglaz font-bold uppercase tracking-widest leading-none drop-shadow-md">
                   07 - 08 AUGUST
                 </span>
-                <span className="text-sm md:text-base text-red-500 font-bold uppercase tracking-[0.2em] leading-none mt-1">
+                <span className="text-xs md:text-base text-red-500 font-bold uppercase tracking-[0.2em] leading-none mt-1">
                   National Hackathon
                 </span>
               </div>
               
               {/* Tech/Cyber themed separator icon */}
-              <span className="mx-6 text-red-600/80">
-                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-pulse">
+              <span className="mx-4 md:mx-6 text-red-600/80">
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 md:w-9 md:h-9 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                 </svg>
               </span>
