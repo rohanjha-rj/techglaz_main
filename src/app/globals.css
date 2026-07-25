@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Montserrat:ital,wght@0,900;1,900&display=swap');
+@import "tailwindcss";
 
 @theme {
   --color-brand-blue-deep: #123a63;
