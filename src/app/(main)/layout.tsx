@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import ScrollProgress from "@/components/shared/ScrollProgress";
 import BackToTop from "@/components/shared/BackToTop";
+import HackathonBanner from "@/components/layout/HackathonBanner";
 
 export default function MainLayout({
   children,
@@ -17,6 +18,9 @@ export default function MainLayout({
 
       {/* Header Navigation */}
       <Navbar />
+      
+      {/* Hackathon Banner */}
+      <HackathonBanner />
       
       {/* Main content viewport */}
       <main className="flex-grow">
