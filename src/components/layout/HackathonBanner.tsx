@@ -95,7 +95,10 @@ const HackathonBanner = () => {
 
       {/* Lightbox Image Preview Modal */}
       {isPreviewOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm animate-fade-in">
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm animate-fade-in"
+          onClick={() => setIsPreviewOpen(false)}
+        >
           <button 
             onClick={() => setIsPreviewOpen(false)}
             className="absolute top-4 right-4 md:top-8 md:right-8 bg-white/10 hover:bg-white/25 text-white p-2 md:p-3 rounded-full transition-colors z-[110]"
@@ -105,21 +108,15 @@ const HackathonBanner = () => {
           </button>
           
           <div 
-            className="relative max-w-[90vw] max-h-[90vh] rounded-2xl overflow-hidden shadow-2xl shadow-red-900/30"
+            className="relative z-[110] max-w-[90vw] max-h-[90vh] rounded-2xl overflow-hidden shadow-2xl shadow-red-900/30"
             onClick={(e) => e.stopPropagation()} // Prevent closing when clicking the image frame
           >
             <img 
-              src="/hackthon_poster.png" 
+              src="/hackathon_poster.jpg" 
               alt="Techglaz Hackfest 2026 Poster" 
               className="w-auto h-auto max-w-full max-h-[90vh] object-contain rounded-2xl border border-white/10"
             />
           </div>
-          
-          {/* Click background to close explicitly bound */}
-          <div 
-            className="absolute inset-0 z-[105]" 
-            onClick={() => setIsPreviewOpen(false)} 
-          />
         </div>
       )}
     </>
