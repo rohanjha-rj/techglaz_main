@@ -5,8 +5,7 @@ import React from "react";
 const HackathonBanner = () => {
   return (
     <div 
-      className="relative w-full h-[6rem] md:h-[10rem] bg-gradient-to-br from-[#0a0000] via-[#1a0000] to-[#2a0000] overflow-hidden flex items-center justify-center border-b-2 border-red-700 cursor-pointer"
-      onClick={() => window.open('/hackthon_poster.png', '_blank')}
+      className="relative w-full h-[6rem] md:h-[10rem] bg-gradient-to-br from-[#0a0000] via-[#1a0000] to-[#2a0000] overflow-hidden flex items-center justify-center border-b-2 border-red-700"
     >
       {/* Background Dots Pattern (matching the poster's red dots) */}
       <div 
@@ -54,6 +53,15 @@ const HackathonBanner = () => {
           ))}
         </div>
       </div>
+
+      {/* Clickable native HTML Overlay for Poster */}
+      <a 
+        href="/hackthon_poster.png" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="absolute inset-0 z-[25] block cursor-pointer"
+        aria-label="View Hackathon Poster"
+      />
 
       {/* Action Buttons Background Overlay to hide running text */}
       <div className="absolute right-0 top-0 bottom-0 z-30 flex items-center justify-center pl-10 md:pl-20 pr-4 md:pr-8 bg-gradient-to-l from-[#050000] via-[#050000]/95 to-transparent">
