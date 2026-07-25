@@ -382,23 +382,7 @@ export default function ApplicationForm({ session }: ApplicationFormProps) {
         </div>
       </div>
 
-      {/* Payment Section */}
-      <div className="border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 rounded-2xl p-6 flex flex-col items-center justify-center space-y-5 mt-6 shadow-inner">
-        <h4 className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-2 text-lg uppercase tracking-wide">
-          💳 Course Registration & Fee Payment
-        </h4>
-        <p className="text-sm text-slate-500 dark:text-slate-400 text-center max-w-lg leading-relaxed">
-          Please complete your course enrollment fee payment using the QR code below before pressing submit.
-        </p>
-        
-        <div className="p-4 bg-white rounded-3xl shadow-xl border border-slate-200 flex items-center justify-center transform transition-transform hover:scale-105 duration-300">
-          <img 
-            src="/images/paymentQR.jpeg" 
-            alt="Payment QR Code for Techglaz Labs" 
-            className="w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] object-cover rounded-xl border border-slate-100"
-          />
-        </div>
-      </div>
+
 
       <button
         type="submit"
