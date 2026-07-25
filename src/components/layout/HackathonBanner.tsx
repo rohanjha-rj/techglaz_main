@@ -4,7 +4,10 @@ import React from "react";
 
 const HackathonBanner = () => {
   return (
-    <div className="relative w-full h-[6rem] md:h-[10rem] bg-gradient-to-br from-[#0a0000] via-[#1a0000] to-[#2a0000] overflow-hidden flex items-center justify-center border-b-2 border-red-700">
+    <div 
+      className="relative w-full h-[6rem] md:h-[10rem] bg-gradient-to-br from-[#0a0000] via-[#1a0000] to-[#2a0000] overflow-hidden flex items-center justify-center border-b-2 border-red-700 cursor-pointer"
+      onClick={() => window.open('/hackthon_poster.png', '_blank')}
+    >
       {/* Background Dots Pattern (matching the poster's red dots) */}
       <div 
         className="absolute inset-0 opacity-40" 
@@ -59,6 +62,7 @@ const HackathonBanner = () => {
             href="/images/paymentQR.jpeg"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             className="group relative bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-extrabold uppercase px-5 py-2 text-[10px] md:text-sm md:px-8 md:py-3.5 rounded-full shadow-[0_0_20px_rgba(220,38,38,0.5)] hover:shadow-[0_0_30px_rgba(220,38,38,0.8)] transition-all hover:-translate-y-1 whitespace-nowrap overflow-hidden"
           >
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
@@ -68,6 +72,7 @@ const HackathonBanner = () => {
             href="https://forms.gle/spd2TfBgGxAtWMny5"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             className="group relative bg-gradient-to-r from-[#fbbf24] to-[#f59e0b] hover:from-[#fcd34d] hover:to-[#fbbf24] text-slate-900 font-extrabold uppercase px-5 py-2 text-[10px] md:text-sm md:px-8 md:py-3.5 rounded-full shadow-[0_0_20px_rgba(245,184,79,0.5)] hover:shadow-[0_0_30px_rgba(245,184,79,0.8)] transition-all hover:-translate-y-1 whitespace-nowrap overflow-hidden [animation:pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]"
           >
             <div className="absolute inset-0 bg-white/30 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
