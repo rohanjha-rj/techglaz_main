@@ -18,24 +18,7 @@ const HackathonBanner = () => {
       <div className="absolute top-0 left-0 w-48 h-full bg-black/80 skew-x-[-30deg] -translate-x-16 border-r-2 border-red-900/50 z-10" />
       <div className="absolute top-0 right-0 w-48 h-full bg-black/80 skew-x-[30deg] translate-x-16 border-l-2 border-red-900/50 z-10" />
 
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Montserrat:ital,wght@0,900;1,900&display=swap');
-        
-        @keyframes scrollRightToLeft {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-scroll {
-          animation: scrollRightToLeft 80s linear infinite; /* SLOWED DOWN speed further */
-          width: max-content;
-        }
-        .font-techglaz {
-          font-family: 'Montserrat', sans-serif;
-        }
-        .font-hackfest {
-          font-family: 'Permanent Marker', cursive;
-        }
-      `}</style>
+
       
       {/* Marquee Container */}
       <div className="w-full flex overflow-hidden whitespace-nowrap z-20">
