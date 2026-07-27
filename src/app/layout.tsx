@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   },
   description: "Techglaz Labs Private Limited delivers premium specialized engineering training, R&D projects, and internship tracks in CSE, IT, VLSI, VLSI Design, IoT, Embedded Systems, and Mechanical Engineering in collaboration with IITs, CDAC, and Cyber Cells.",
   metadataBase: new URL("https://techglazlabs.com"),
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

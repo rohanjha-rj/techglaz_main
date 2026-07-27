@@ -47,8 +47,8 @@ const TIMELINE = [
   },
   {
     year: "2025",
-    title: "State-Wide Faculty Dev Programs",
-    description: "Trained over 500+ engineering faculty members across top universities.",
+    title: "State-Wide Faculty & Student Dev Programs",
+    description: "Trained over 3000+ engineering faculty members and students across top universities.",
   },
   {
     year: "2026",

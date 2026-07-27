@@ -132,23 +132,29 @@ export default function HeroSection() {
           </div>
 
           {/* Bottom-left lesson card */}
-            <div className="absolute bottom-[25%] left-1 sm:left-2 z-20 flex w-60 items-center gap-3.5 rounded-[1.4rem] border border-white/10 bg-slate-900/85 p-4 shadow-2xl backdrop-blur-xl lg:-left-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-blue-steel/20 bg-brand-blue-deep/60">
+            <Link 
+              href="/trainings"
+              className="absolute bottom-[25%] left-1 sm:left-2 z-20 flex w-60 items-center gap-3.5 rounded-[1.4rem] border border-white/10 bg-slate-900/85 p-4 shadow-2xl backdrop-blur-xl lg:-left-4 pointer-events-auto cursor-pointer hover:scale-105 hover:border-brand-accent/50 hover:bg-slate-900/95 transition-all duration-300 group"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-blue-steel/20 bg-brand-blue-deep/60 group-hover:bg-brand-accent/20 transition-colors">
                 <Play className="ml-0.5 h-3.5 w-3.5 fill-[#fbbf24] text-[#fbbf24]" />
               </div>
               <div>
                 <p className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500">Current Lesson</p>
-                <p className="text-xs font-bold leading-tight text-white">VLSI Design Basics</p>
+                <p className="text-xs font-bold leading-tight text-white group-hover:text-[#fbbf24] transition-colors">VLSI Design Basics</p>
                 <p className="mt-1 text-[10px] font-semibold text-slate-500">Lesson 4 of 12 • 50m left</p>
               </div>
-            </div>
+            </Link>
 
           {/* Bottom-right icon pills */}
-            <div className="absolute bottom-[20%] right-6 flex gap-2 rounded-full border border-white/10 bg-white/10 p-2 backdrop-blur-md">
+            <Link 
+              href="/trainings"
+              className="absolute bottom-[20%] right-6 flex gap-2 rounded-full border border-white/10 bg-white/10 p-2 backdrop-blur-md pointer-events-auto cursor-pointer hover:scale-105 hover:border-brand-accent/50 hover:bg-white/20 transition-all duration-300"
+            >
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-blue-light/20 text-brand-blue-steel"><ShieldCheck className="h-5 w-5" /></div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-accent/20 text-brand-accent"><Cpu className="h-5 w-5" /></div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white"><Rocket className="h-5 w-5" /></div>
-            </div>
+            </Link>
           </motion.div>
 
           {/* Marquee showing on both mobile and desktop */}

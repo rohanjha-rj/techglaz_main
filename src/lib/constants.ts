@@ -305,8 +305,8 @@ export const REFERRAL_SOURCES = [
 
 // Stats (default values — can be overridden by CMS)
 export const DEFAULT_STATS = {
-  studentsTrained: 500,
+  studentsTrained: 3000,
   placementPercentage: 95,
-  activeCourses: 18,
+  activeCourses: 650,
   partnerInstitutions: 10,
 };
