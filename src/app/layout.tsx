@@ -16,18 +16,90 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://techglaz.tech";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     template: "%s | Techglaz Labs",
     default: "Techglaz Labs — High-End Engineering Professional Development & Training",
   },
   description: "Techglaz Labs Private Limited delivers premium specialized engineering training, R&D projects, and internship tracks in CSE, IT, VLSI, VLSI Design, IoT, Embedded Systems, and Mechanical Engineering in collaboration with IITs, CDAC, and Cyber Cells.",
-  metadataBase: new URL("https://techglazlabs.com"),
+  keywords: [
+    "Techglaz",
+    "Techglaz Labs",
+    "Engineering Training",
+    "VLSI Training",
+    "Embedded Systems",
+    "IoT Internships",
+    "IIT Collaboration",
+    "Bhagalpur IT Training",
+    "CSE Internship",
+    "Mechanical R&D",
+  ],
+  alternates: {
+    canonical: "./",
+  },
+  authors: [{ name: "Techglaz Labs Private Limited" }],
+  creator: "Techglaz Labs",
+  publisher: "Techglaz Labs",
+  openGraph: {
+    title: "Techglaz Labs — High-End Engineering Professional Development",
+    description: "Specialized engineering training, R&D projects, and internship tracks in CSE, VLSI, IoT, Embedded Systems, and Mechanical Engineering.",
+    url: siteUrl,
+    siteName: "Techglaz Labs",
+    images: [
+      {
+        url: "/logo.png",
+        width: 800,
+        height: 800,
+        alt: "Techglaz Labs Logo",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Techglaz Labs — High-End Engineering Professional Development",
+    description: "Specialized engineering training and internship tracks in CSE, VLSI, IoT, Embedded Systems, and Mechanical Engineering.",
+    images: ["/logo.png"],
+  },
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
     apple: "/logo.png",
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Techglaz Labs",
+  legalName: "Techglaz Labs Private Limited",
+  alternateName: [
+    "Techglaz",
+    "Techglaz Labs",
+    "Techglaz Labs Private Limited",
+    "Techglaz Labs Pvt Ltd",
+  ],
+  url: siteUrl,
+  logo: `${siteUrl}/logo.png`,
+  description:
+    "Techglaz Labs Private Limited delivers premium specialized engineering training, R&D projects, and internship tracks in CSE, IT, VLSI, VLSI Design, IoT, Embedded Systems, and Mechanical Engineering in collaboration with IITs, CDAC, and Cyber Cells.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "ANK Villa, Near Manorama ITI, Sabour",
+    addressLocality: "Bhagalpur",
+    addressRegion: "Bihar",
+    addressCountry: "IN",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: "25.2505593",
+    longitude: "87.0370938",
+  },
+  telephone: "+919137866957",
 };
 
 export default function RootLayout({
@@ -41,6 +113,12 @@ export default function RootLayout({
       className={`${inter.variable} ${geistMono.variable} h-full antialiased dark`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
         className="min-h-full flex flex-col bg-slate-900 text-slate-50 font-sans"
         suppressHydrationWarning

@@ -4,7 +4,7 @@ import { allCoursesQuery, allTrainersQuery } from "../../sanity/lib/queries";
 import { Course, Trainer } from "@/types";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://techglazlabs.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://techglaz.tech";
 
   // Static routes
   const staticRoutes = [

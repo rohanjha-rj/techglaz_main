@@ -7,6 +7,15 @@ import { founderMessageQuery } from "../../../../sanity/lib/queries";
 import { FounderMessage } from "@/types";
 import Image from "next/image";
 import { urlForImage } from "../../../../sanity/lib/image";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Techglaz Labs Private Limited",
+  description: "Learn about Techglaz Labs Private Limited, our leadership vision, core engineering training modules, and corporate collaborations with IITs and CDAC.",
+  alternates: {
+    canonical: "/about",
+  },
+};
 
 // Mock data fallback if Sanity is empty
 const MOCK_FOUNDER_MESSAGE: FounderMessage = {

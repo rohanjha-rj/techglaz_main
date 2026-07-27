@@ -9,6 +9,15 @@ import { allCoursesQuery } from "../../../../sanity/lib/queries";
 import { Course } from "@/types";
 import { BRANCHES, BranchKey, BRANCH_KEYS_TO_SLUGS } from "@/lib/constants";
 import { Award, BookOpen, Layers } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Engineering Courses & Trainings",
+  description: "Explore specialized engineering training programs and corporate internships by Techglaz Labs Private Limited across CSE, IT, VLSI, IoT, and Mechanical branches.",
+  alternates: {
+    canonical: "/trainings",
+  },
+};
 
 // Robust fallback courses list — at least 4 courses per branch for all 34 branches
 const ALL_MOCK_COURSES: Course[] = [

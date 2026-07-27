@@ -7,8 +7,11 @@ import { Metadata } from "next";
 import LeafletMapWrapper from "@/components/shared/LeafletMapWrapper";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Get in touch with Techglaz Labs team regarding certification courses, R&D projects, and institutional collaborations.",
+  title: "Contact Techglaz Labs Private Limited",
+  description: "Get in touch with Techglaz Labs Private Limited in Bhagalpur, Bihar regarding engineering certification courses, R&D projects, and institutional collaborations.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {
