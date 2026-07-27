@@ -104,11 +104,36 @@ const DETAILED_MOCKS: Record<string, Partial<Course>> = {
   },
 };
 
+import { Metadata } from "next";
+
 interface PageProps {
   params: Promise<{
     domain: string;
     course: string;
   }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const resolvedParams = await params;
+  const courseSlug = resolvedParams.course;
+  const domainSlug = resolvedParams.domain;
+
+  const title = courseSlug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+  return {
+    title: `${title} Training & Certification`,
+    description: `Master ${title} with practical engineering projects and corporate certification at Techglaz Labs Private Limited.`,
+    alternates: {
+      canonical: `/trainings/${domainSlug}/${courseSlug}`,
+    },
+    openGraph: {
+      title: `${title} Training & Internship | Techglaz Labs`,
+      description: `Hands-on training track in ${title} offered by Techglaz Labs Private Limited.`,
+    },
+  };
 }
 
 export const revalidate = 300; // 5-minute ISR
@@ -187,13 +212,66 @@ export default async function CourseDetailPage({ params }: PageProps) {
     }
     const branchLabel = BRANCHES[course.branch] || course.branch;
     const branchSlug = BRANCH_KEYS_TO_SLUGS[course.branch] || course.branch.toLowerCase().replace(/_/g, "-");
+    const courseJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      name: course.title,
+      description: course.description,
+      provider: {
+        "@type": "Organization",
+        name: "Techglaz Labs Private Limited",
+        sameAs: "https://techglaz.tech",
+      },
+      educationalCredentialAwarded: "Industry Engineering Certificate",
+    };
+
+    const breadcrumbJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://techglaz.tech",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Trainings",
+          item: "https://techglaz.tech/trainings",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: branchLabel,
+          item: `https://techglaz.tech/trainings/${branchSlug}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: course.title,
+          item: `https://techglaz.tech/trainings/${branchSlug}/${courseSlug}`,
+        },
+      ],
+    };
+
     const breadcrumbs = [
       { label: "Trainings", href: "/trainings" },
       { label: branchLabel, href: `/trainings/${branchSlug}` },
       { label: course.title },
     ];
+
     return (
       <div className="flex flex-col min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
         <PageHero
           title={course.title}
           breadcrumbs={breadcrumbs}
