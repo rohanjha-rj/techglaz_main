@@ -5,6 +5,15 @@ import { client } from "../../../../sanity/lib/client";
 import { allTestimonialsQuery } from "../../../../sanity/lib/queries";
 import { Testimonial } from "@/types";
 import { Star, Quote, User, MessageSquare } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Student Testimonials & Reviews",
+  description: "Read what students and professionals say about their engineering training experience at Techglaz Labs Private Limited.",
+  alternates: {
+    canonical: "/testimonials",
+  },
+};
 
 const MOCK_TESTIMONIALS: Testimonial[] = [
   {

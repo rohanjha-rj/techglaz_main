@@ -7,6 +7,15 @@ import { RnDActivity } from "@/types";
 import { RnDAudience } from "@/lib/constants";
 import { Layers, GraduationCap, Shield, Building, Tag, ArrowRight, FlaskConical } from "lucide-react";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Research & Development",
+  description: "Discover ongoing R&D activities at Techglaz Labs in collaboration with IITs and CDAC, covering ASIC design, IoT systems, AI/ML, robotics, and more.",
+  alternates: {
+    canonical: "/r-and-d",
+  },
+};
 
 const MOCK_RND: RnDActivity[] = [
   {

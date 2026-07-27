@@ -9,6 +9,15 @@ import { INSTITUTION_TAGS, InstitutionTag } from "@/lib/constants";
 import { User, Shield, GraduationCap, Building2, Tag, Layers, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { urlForImage } from "../../../../sanity/lib/image";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Our Expert Trainers & Mentors",
+  description: "Meet the expert trainers and industry mentors at Techglaz Labs from IITs, CDAC, and leading tech companies who deliver hands-on engineering training.",
+  alternates: {
+    canonical: "/trainers",
+  },
+};
 
 // Mock trainers fallback list
 const MOCK_TRAINERS: Trainer[] = [

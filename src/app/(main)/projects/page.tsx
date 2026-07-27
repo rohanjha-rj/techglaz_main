@@ -7,6 +7,15 @@ import { Project } from "@/types";
 import { BRANCHES, BranchKey } from "@/lib/constants";
 import { Layers, FolderGit2, Users, Building, Tag } from "lucide-react";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Student & R&D Projects",
+  description: "Browse student capstone projects and R&D initiatives at Techglaz Labs spanning CSE, VLSI, IoT, Embedded Systems, Mechanical, and more engineering domains.",
+  alternates: {
+    canonical: "/projects",
+  },
+};
 
 const MOCK_PROJECTS: Project[] = [
   {

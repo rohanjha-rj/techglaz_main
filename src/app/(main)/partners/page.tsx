@@ -5,6 +5,15 @@ import { client } from "../../../../sanity/lib/client";
 import { allPartnersQuery } from "../../../../sanity/lib/queries";
 import { Partner } from "@/types";
 import { Building, GraduationCap, Link2, HelpCircle } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Our Partners & Collaborations",
+  description: "Explore Techglaz Labs' institutional partnerships and collaborations with IITs, CDAC, universities, and industry leaders for engineering training and R&D.",
+  alternates: {
+    canonical: "/partners",
+  },
+};
 
 const MOCK_PARTNERS: Partner[] = [
   {

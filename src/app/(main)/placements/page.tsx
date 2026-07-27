@@ -7,6 +7,15 @@ import { allPlacementRecordsQuery } from "../../../../sanity/lib/queries";
 import { PlacementRecord } from "@/types";
 import { Building, GraduationCap, Award, Calendar, Quote, Briefcase } from "lucide-react";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Placements & Career Outcomes",
+  description: "View placement records and career outcomes of Techglaz Labs alumni placed at top companies like TCS, Infosys, Wipro, and more through our engineering training programs.",
+  alternates: {
+    canonical: "/placements",
+  },
+};
 
 const MOCK_PLACEMENTS: PlacementRecord[] = [
   {
