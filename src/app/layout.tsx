@@ -51,8 +51,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/logo.png",
-        width: 800,
-        height: 800,
+        width: 589,
+        height: 581,
         alt: "Techglaz Labs Logo",
       },
     ],
