@@ -88,8 +88,8 @@ export default function NavbarClient({ session }: NavbarClientProps) {
                 <Image
                   src="/images/tz-logo.png"
                   alt="Techglaz Labs Logo"
-                  width={187}
-                  height={221}
+                  width={500}
+                  height={500}
                   className="object-contain"
                   style={{ width: "auto", height: "100%" }}
                 />
