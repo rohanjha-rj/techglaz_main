@@ -17,6 +17,7 @@ export const en = {
     partners: "Partners",
     rndPrograms: "R&D Programs",
     testimonials: "Testimonials",
+    verifyCertificate: "Verify Certificate 🎓",
     contact: "Contact",
     search: "Search",
     login: "Login",
@@ -112,6 +113,17 @@ export const en = {
     selectCourse: "Select Training Program",
     selectTrack: "Select Target Track",
     submitApplication: "Submit Application",
+  },
+  verifyCert: {
+    title: "Verify Techglaz Certificate",
+    subtitle: "Enter the Certificate ID or Student Registration Number printed on your certificate to validate its official issuance by Techglaz Labs Private Limited.",
+    badge: "Authenticity & Credential Verification",
+    inputLabel: "Certificate ID / Registration Number",
+    inputPlaceholder: "e.g. TG-2026-0089 or TG-CERT-1082",
+    verify: "Verify Certificate",
+    verifying: "Verifying...",
+    valid: "Certificate Verified ✓",
+    invalid: "No certificate found for the provided ID.",
   },
 };
 

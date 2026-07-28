@@ -269,6 +269,7 @@ export const NAV_LINKS = [
       { label: "Partners", href: "/partners" },
       { label: "R&D Programs", href: "/r-and-d" },
       { label: "Testimonials", href: "/testimonials" },
+      { label: "Verify Certificate 🎓", href: "https://techglaz.com/certificate-verification/" },
     ],
   },
   { label: "Contact", href: "/contact" },
@@ -282,6 +283,7 @@ export const FOOTER_LINKS = {
     { label: "Placements", href: "/placements" },
     { label: "Contact Us", href: "/contact" },
     { label: "Apply Now", href: "/apply" },
+    { label: "Verify Certificate", href: "https://techglaz.com/certificate-verification/" },
   ],
   courses: [
     { label: "Full-Stack Web Dev", href: "/trainings/cse-it/full-stack-web-development" },

@@ -44,6 +44,7 @@ export default function NavbarClient({ session }: NavbarClientProps) {
       "Partners": "nav.partners",
       "R&D Programs": "nav.rndPrograms",
       "Testimonials": "nav.testimonials",
+      "Verify Certificate 🎓": "nav.verifyCertificate",
       "Contact": "nav.contact",
     };
     return map[label] ? t(map[label], label) : label;

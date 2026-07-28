@@ -103,6 +103,7 @@ const jsonLd = {
 };
 
 import { LanguageProvider } from "@/context/LanguageContext";
+import TechglazAIAssistant from "@/components/shared/TechglazAIAssistant";
 
 export default function RootLayout({
   children,
@@ -131,6 +132,7 @@ export default function RootLayout({
               <ToastProvider>
                 {children}
                 <CommandPalette />
+                <TechglazAIAssistant />
               </ToastProvider>
             </ThemeProvider>
           </LanguageProvider>

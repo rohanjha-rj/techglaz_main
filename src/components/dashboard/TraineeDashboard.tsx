@@ -37,6 +37,7 @@ import ProgressRing from "./ProgressRing";
 import LearningHeatmap from "./LearningHeatmap";
 import WeeklyInsights from "./WeeklyInsights";
 import SmartWarnings from "./SmartWarnings";
+import ApplicationLifecycleTracker from "./ApplicationLifecycleTracker";
 
 const MOTIVATIONAL_QUOTES = [
   { text: "The only limit to our realization of tomorrow is our doubts of today.", author: "Franklin D. Roosevelt" },
@@ -2081,6 +2082,9 @@ export default function TraineeDashboard({ session, initialApplications }: Train
             </form>
           </div>
         )}
+
+        {/* Application Lifecycle Tracker */}
+        <ApplicationLifecycleTracker />
 
         {/* Floating pill ask-a-question trigger bar */}
         <div 
