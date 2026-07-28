@@ -5,6 +5,8 @@ import Link from "next/link";
 import { X, ChevronDown, ChevronUp, LogIn, UserPlus, LogOut, LayoutDashboard } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
 import { signOut } from "next-auth/react";
+import { useLanguage } from "@/context/LanguageContext";
+import LanguageSwitcher from "@/components/shared/LanguageSwitcher";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -13,6 +15,7 @@ interface MobileMenuProps {
 }
 
 export default function MobileMenu({ isOpen, onClose, session }: MobileMenuProps) {
+  const { t } = useLanguage();
   const [expandedLinks, setExpandedLinks] = useState<Record<string, boolean>>({});
 
   const toggleExpand = (label: string) => {
@@ -20,6 +23,30 @@ export default function MobileMenu({ isOpen, onClose, session }: MobileMenuProps
       ...prev,
       [label]: !prev[label],
     }));
+  };
+
+  const getNavLabel = (label: string) => {
+    const map: Record<string, string> = {
+      "Home": "nav.home",
+      "Trainings": "nav.trainings",
+      "All Courses": "nav.allCourses",
+      "Student (College)": "nav.studentCollege",
+      "Student (School)": "nav.studentSchool",
+      "Teachers' School": "nav.teachersSchool",
+      "Teachers' College": "nav.teachersCollege",
+      "General": "nav.general",
+      "Career Path Finder 🎯": "nav.careerPathFinder",
+      "Projects": "nav.projects",
+      "Placements": "nav.placements",
+      "Resources": "nav.resources",
+      "About Us": "nav.aboutUs",
+      "Trainers": "nav.trainers",
+      "Partners": "nav.partners",
+      "R&D Programs": "nav.rndPrograms",
+      "Testimonials": "nav.testimonials",
+      "Contact": "nav.contact",
+    };
+    return map[label] ? t(map[label], label) : label;
   };
 
   if (!isOpen) return null;
@@ -39,7 +66,11 @@ export default function MobileMenu({ isOpen, onClose, session }: MobileMenuProps
             </button>
           </div>
 
-          <nav className="mt-6 space-y-3.5">
+          <div className="mt-4">
+            <LanguageSwitcher variant="mobile" />
+          </div>
+
+          <nav className="mt-4 space-y-3.5">
             {NAV_LINKS.map((link) => {
               const hasChildren = link.children && link.children.length > 0;
               const isExpanded = !!expandedLinks[link.label];
@@ -49,21 +80,21 @@ export default function MobileMenu({ isOpen, onClose, session }: MobileMenuProps
                   {hasChildren ? (
                     <div>
                       <button onClick={() => toggleExpand(link.label)} className="flex w-full items-center justify-between py-1 text-left font-bold text-slate-350 transition-colors hover:text-[#fbbf24]">
-                        <span>{link.label}</span>
+                        <span>{getNavLabel(link.label)}</span>
                         {isExpanded ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
                       </button>
 
                       <div className={`mt-1.5 space-y-2 overflow-hidden pl-4 transition-all duration-300 ${isExpanded ? "max-h-60 opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}>
                         {link.children?.map((child) => (
                           <Link key={child.label} href={child.href} onClick={onClose} className="block py-0.5 text-xs font-semibold text-slate-450 transition-colors hover:text-[#fbbf24] sm:text-sm">
-                            {child.label}
+                            {getNavLabel(child.label)}
                           </Link>
                         ))}
                       </div>
                     </div>
                   ) : (
                     <Link href={link.href} onClick={onClose} className="block py-1 font-bold text-slate-350 transition-colors hover:text-[#fbbf24]">
-                      {link.label}
+                      {getNavLabel(link.label)}
                     </Link>
                   )}
                 </div>
@@ -91,29 +122,29 @@ export default function MobileMenu({ isOpen, onClose, session }: MobileMenuProps
 
               <Link href="/dashboard" onClick={onClose} className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-850 px-4 py-2.5 text-xs font-bold text-slate-200 shadow-sm transition-all hover:bg-slate-800/80 sm:text-sm">
                 <LayoutDashboard className="h-4 w-4" />
-                Go to Dashboard
+                {t("nav.dashboard", "Go to Dashboard")}
               </Link>
 
               <button onClick={() => { signOut({ callbackUrl: "/" }); onClose(); }} className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-950/20 px-4 py-2.5 text-xs font-bold text-red-400 transition-all hover:bg-red-950/30 sm:text-sm">
                 <LogOut className="h-4 w-4" />
-                Logout
+                {t("nav.signOut", "Logout")}
               </button>
             </>
           ) : (
             <>
               <Link href="/login" onClick={onClose} className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 px-4 py-2.5 text-xs font-bold text-slate-300 transition-all hover:bg-slate-850 sm:text-sm">
                 <LogIn className="h-4 w-4" />
-                Login
+                {t("nav.login", "Login")}
               </Link>
               <Link href="/signup" onClick={onClose} className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-slate-700/80 sm:text-sm">
                 <UserPlus className="h-4 w-4" />
-                Sign Up
+                {t("nav.signUp", "Sign Up")}
               </Link>
             </>
           )}
 
           <Link href="/apply" onClick={onClose} className="flex w-full items-center justify-center rounded-xl bg-brand-accent px-4 py-3 text-xs font-extrabold uppercase tracking-[0.2em] text-slate-900 shadow-md transition-all hover:bg-brand-accent-hover">
-            Apply Now
+            {t("nav.applyNow", "Apply Now")}
           </Link>
         </div>
       </div>

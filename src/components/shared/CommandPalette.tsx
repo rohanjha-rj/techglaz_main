@@ -6,6 +6,8 @@ import { Search, ArrowRight, X, FileText, Settings, LayoutDashboard, Sparkles } 
 import { motion, AnimatePresence } from "framer-motion";
 
 
+import { useLanguage } from "@/context/LanguageContext";
+
 interface CommandPaletteProps {
   isOpen?: boolean;
   onClose?: () => void;
@@ -21,6 +23,7 @@ interface CommandItem {
 }
 
 export default function CommandPalette({ isOpen: externalIsOpen, onClose: externalOnClose }: CommandPaletteProps) {
+  const { t } = useLanguage();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -67,14 +70,14 @@ export default function CommandPalette({ isOpen: externalIsOpen, onClose: extern
   }, [isOpen]);
 
   const items: CommandItem[] = [
-    { id: "home", title: "Home Page", category: "Navigation", href: "/", icon: <Sparkles className="w-4 h-4" /> },
-    { id: "trainings", title: "Training Catalog", category: "Navigation", href: "/trainings", icon: <FileText className="w-4 h-4" /> },
-    { id: "apply", title: "Trainee Enrollment Application", category: "Navigation", href: "/apply", icon: <FileText className="w-4 h-4" /> },
-    { id: "placements", title: "Placement Records", category: "Navigation", href: "/placements", icon: <LayoutDashboard className="w-4 h-4" /> },
-    { id: "r-and-d", title: "Research & Development Projects", category: "Navigation", href: "/r-and-d", icon: <Settings className="w-4 h-4" /> },
-    { id: "about", title: "About Techglaz", category: "Navigation", href: "/about", icon: <Settings className="w-4 h-4" /> },
-    { id: "contact", title: "Contact Us", category: "Navigation", href: "/contact", icon: <Settings className="w-4 h-4" /> },
-    { id: "dashboard", title: "Trainee Dashboard", category: "Navigation", href: "/dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
+    { id: "home", title: t("nav.home", "Home Page"), category: "Navigation", href: "/", icon: <Sparkles className="w-4 h-4" /> },
+    { id: "trainings", title: t("nav.trainings", "Training Catalog"), category: "Navigation", href: "/trainings", icon: <FileText className="w-4 h-4" /> },
+    { id: "apply", title: t("nav.applyNow", "Trainee Enrollment Application"), category: "Navigation", href: "/apply", icon: <FileText className="w-4 h-4" /> },
+    { id: "placements", title: t("nav.placements", "Placement Records"), category: "Navigation", href: "/placements", icon: <LayoutDashboard className="w-4 h-4" /> },
+    { id: "r-and-d", title: t("nav.rndPrograms", "Research & Development Projects"), category: "Navigation", href: "/r-and-d", icon: <Settings className="w-4 h-4" /> },
+    { id: "about", title: t("nav.aboutUs", "About Techglaz"), category: "Navigation", href: "/about", icon: <Settings className="w-4 h-4" /> },
+    { id: "contact", title: t("nav.contact", "Contact Us"), category: "Navigation", href: "/contact", icon: <Settings className="w-4 h-4" /> },
+    { id: "dashboard", title: t("nav.dashboard", "Trainee Dashboard"), category: "Navigation", href: "/dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
   ];
 
 
@@ -135,7 +138,7 @@ export default function CommandPalette({ isOpen: externalIsOpen, onClose: extern
               <input
                 ref={inputRef}
                 type="text"
-                placeholder="Type a command or search..."
+                placeholder={t("common.searchPlaceholder", "Type a command or search...")}
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
@@ -157,7 +160,7 @@ export default function CommandPalette({ isOpen: externalIsOpen, onClose: extern
             <div className="max-h-[340px] overflow-y-auto p-2">
               {filteredItems.length === 0 ? (
                 <div className="py-8 text-center text-xs text-slate-450">
-                  No commands or pages found.
+                  {t("common.noResults", "No commands or pages found.")}
                 </div>
               ) : (
                 <div className="space-y-1">

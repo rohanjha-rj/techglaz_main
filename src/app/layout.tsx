@@ -102,6 +102,8 @@ const jsonLd = {
   telephone: "+919137866957",
 };
 
+import { LanguageProvider } from "@/context/LanguageContext";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -124,12 +126,14 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <SessionProvider>
-          <ThemeProvider>
-            <ToastProvider>
-              {children}
-              <CommandPalette />
-            </ToastProvider>
-          </ThemeProvider>
+          <LanguageProvider>
+            <ThemeProvider>
+              <ToastProvider>
+                {children}
+                <CommandPalette />
+              </ToastProvider>
+            </ThemeProvider>
+          </LanguageProvider>
         </SessionProvider>
       </body>
     </html>

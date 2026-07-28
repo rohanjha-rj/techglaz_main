@@ -5,8 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Play, ShieldCheck, Cpu, Rocket, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function HeroSection() {
+  const { t } = useLanguage();
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.14, delayChildren: 0.08 } },
@@ -59,7 +61,7 @@ export default function HeroSection() {
             className="inline-flex items-center gap-2 px-4.5 py-1.5 rounded-full bg-white/5 backdrop-blur-md text-slate-350 font-semibold text-xs tracking-wider uppercase border border-white/10"
           >
             <Sparkles className="w-3.5 h-3.5 text-brand-accent animate-spin-slow" />
-            <span>Bridging Academic Curricula &amp; Industry Engineering</span>
+            <span>{t("hero.badge", "Bridging Academic Curricula & Industry Engineering")}</span>
           </motion.div>
 
           {/* Centered Premium Headline */}
@@ -67,9 +69,9 @@ export default function HeroSection() {
             variants={itemVariants}
             className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] max-w-4xl"
           >
-            Elevate Your <br />
+            {t("hero.titleLine1", "Elevate Your")} <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-amber-300">
-              Engineering Career
+              {t("hero.titleLine2", "Engineering Career")}
             </span>
           </motion.h1>
 
@@ -78,7 +80,7 @@ export default function HeroSection() {
             variants={itemVariants}
             className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed font-medium"
           >
-            Join Techglaz Labs for high-end professional development, corporate internship tracks, and specialized courses in CSE, IT, VLSI, IoT, Embedded Systems, and Mechanical Engineering.
+            {t("hero.subtitle", "Join Techglaz Labs for high-end professional development, corporate internship tracks, and specialized courses in CSE, IT, VLSI, IoT, Embedded Systems, and Mechanical Engineering.")}
           </motion.p>
 
           {/* Centered Buttons */}
@@ -90,7 +92,7 @@ export default function HeroSection() {
               href="/trainings"
               className="group bg-white hover:bg-slate-100 text-slate-950 font-bold px-8 py-3.5 rounded-full flex items-center justify-center gap-2 transition-all duration-300 shadow-xl shadow-white/5 hover:scale-105"
             >
-              Explore Courses
+              {t("hero.exploreCourses", "Explore Courses")}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-slate-950" />
             </Link>
             
@@ -98,7 +100,7 @@ export default function HeroSection() {
               href="/career-path-finder"
               className="group bg-white/5 hover:bg-white/10 text-white font-bold px-8 py-3.5 rounded-full border border-white/10 flex items-center justify-center gap-2 backdrop-blur-md transition-all duration-300 hover:scale-105"
             >
-              Career Path Finder
+              {t("hero.findCareerPath", "Career Path Finder")}
               <Sparkles className="w-4 h-4 text-brand-accent group-hover:animate-pulse" />
             </Link>
           </motion.div>

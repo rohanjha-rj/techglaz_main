@@ -1,11 +1,26 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowUpRight, Sparkles } from "lucide-react";
 import { FOOTER_LINKS, SOCIAL_LINKS } from "@/lib/constants";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
+
+  const getQuickLinkText = (label: string) => {
+    const map: Record<string, string> = {
+      "About Us": "nav.aboutUs",
+      "Trainings": "nav.trainings",
+      "Placements": "nav.placements",
+      "Contact Us": "nav.contact",
+      "Apply Now": "nav.applyNow",
+    };
+    return map[label] ? t(map[label], label) : label;
+  };
 
   return (
     <footer className="border-t border-slate-200/60 bg-slate-950 text-slate-350 transition-colors duration-200 dark:border-slate-900/60">
@@ -19,7 +34,7 @@ export default function Footer() {
                 </span>
               </Link>
               <p className="max-w-md text-sm leading-relaxed font-medium text-slate-400">
-                Empowering students and faculty through high-end professional development, bridging academic curricula and state-of-the-art industry engineering domains.
+                {t("hero.subtitle", "Empowering students and faculty through high-end professional development, bridging academic curricula and state-of-the-art industry engineering domains.")}
               </p>
               <div className="flex items-center gap-3 pt-2">
                 <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-slate-900/80 text-slate-400 transition-all hover:scale-105 hover:bg-brand-blue-steel hover:text-white" aria-label="LinkedIn">
@@ -35,12 +50,12 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.24em] text-white">Quick Links</h3>
+              <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.24em] text-white">{t("common.quickLinks", "Quick Links")}</h3>
               <ul className="space-y-3.5 text-sm font-semibold text-slate-400">
                 {FOOTER_LINKS.quickLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="flex items-center gap-1 transition-colors hover:text-[#fbbf24]">
-                      <span>{link.label}</span>
+                      <span>{getQuickLinkText(link.label)}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-slate-550 opacity-0 transition-opacity group-hover:opacity-100" />
                     </Link>
                   </li>
@@ -49,7 +64,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.24em] text-white">Popular Courses</h3>
+              <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.24em] text-white">{t("common.topCourses", "Popular Courses")}</h3>
               <ul className="space-y-3.5 text-sm font-semibold text-slate-400">
                 {FOOTER_LINKS.courses.map((link) => (
                   <li key={link.label}>
@@ -63,16 +78,16 @@ export default function Footer() {
               <div className="rounded-[1.5rem] border border-white/10 bg-slate-900/70 p-4">
                 <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
                   <Sparkles className="h-4 w-4 text-brand-accent" />
-                  <span>Need guidance?</span>
+                  <span>{t("contact.title", "Need guidance?")}</span>
                 </div>
-                <p className="text-sm leading-relaxed text-slate-400">Our team can help you find the right training path and application track.</p>
+                <p className="text-sm leading-relaxed text-slate-400">{t("contact.subtitle", "Our team can help you find the right training path and application track.")}</p>
               </div>
               <div>
-                <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.24em] text-white">Contact Us</h3>
+                <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.24em] text-white">{t("common.contactUs", "Contact Us")}</h3>
                 <ul className="space-y-4 text-sm font-semibold text-slate-400">
                   <li className="flex items-start gap-3">
                     <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand-blue-steel" />
-                    <a href="https://maps.app.goo.gl/uTjyMKr1nnwbb4sY6" target="_blank" rel="noopener noreferrer" className="leading-relaxed hover:text-[#fbbf24] transition-colors">{process.env.NEXT_PUBLIC_INSTITUTE_ADDRESS || "ANK Villa, Near Manorama ITI, Sabour, Bhagalpur, Bihar"}</a>
+                    <a href="https://maps.app.goo.gl/uTjyMKr1nnwbb4sY6" target="_blank" rel="noopener noreferrer" className="leading-relaxed hover:text-[#fbbf24] transition-colors">{process.env.NEXT_PUBLIC_INSTITUTE_ADDRESS || t("contact.address", "ANK Villa, Near Manorama ITI, Sabour, Bhagalpur, Bihar")}</a>
                   </li>
                   <li className="flex items-center gap-3">
                     <Phone className="h-4.5 w-4.5 shrink-0 text-brand-blue-steel" />
@@ -89,7 +104,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs font-semibold text-slate-500 sm:flex-row">
-          <p>© {currentYear} Techglaz Labs Private Limited. All rights reserved.</p>
+          <p>© {currentYear} Techglaz Labs Private Limited. {t("common.rightsReserved", "All rights reserved.")}</p>
           <div className="flex gap-6">
             <Link href="/privacy" className="transition-colors hover:text-slate-300">Privacy Policy</Link>
             <Link href="/terms" className="transition-colors hover:text-slate-300">Terms & Conditions</Link>

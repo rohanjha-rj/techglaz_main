@@ -8,6 +8,8 @@ import { Menu, ChevronDown, LogOut, LayoutDashboard, Search } from "lucide-react
 import { NAV_LINKS } from "@/lib/constants";
 import MobileMenu from "./MobileMenu";
 import { signOut } from "next-auth/react";
+import { useLanguage } from "@/context/LanguageContext";
+import LanguageSwitcher from "@/components/shared/LanguageSwitcher";
 
 
 interface NavbarClientProps {
@@ -15,12 +17,37 @@ interface NavbarClientProps {
 }
 
 export default function NavbarClient({ session }: NavbarClientProps) {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+
+  const getNavLabel = (label: string) => {
+    const map: Record<string, string> = {
+      "Home": "nav.home",
+      "Trainings": "nav.trainings",
+      "All Courses": "nav.allCourses",
+      "Student (College)": "nav.studentCollege",
+      "Student (School)": "nav.studentSchool",
+      "Teachers' School": "nav.teachersSchool",
+      "Teachers' College": "nav.teachersCollege",
+      "General": "nav.general",
+      "Career Path Finder 🎯": "nav.careerPathFinder",
+      "Projects": "nav.projects",
+      "Placements": "nav.placements",
+      "Resources": "nav.resources",
+      "About Us": "nav.aboutUs",
+      "Trainers": "nav.trainers",
+      "Partners": "nav.partners",
+      "R&D Programs": "nav.rndPrograms",
+      "Testimonials": "nav.testimonials",
+      "Contact": "nav.contact",
+    };
+    return map[label] ? t(map[label], label) : label;
+  };
 
   const dropdownTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
 
@@ -113,6 +140,7 @@ export default function NavbarClient({ session }: NavbarClientProps) {
                 const isActive = pathname === link.href || 
                   (pathname.startsWith(link.href) && link.href !== "/" && link.href !== "#") || 
                   !!hasActiveChild;
+                const labelText = getNavLabel(link.label);
 
                 if (hasChildren) {
                   return (
@@ -134,7 +162,7 @@ export default function NavbarClient({ session }: NavbarClientProps) {
                         }`}
                         aria-expanded={activeDropdown === link.label}
                       >
-                        <span>{link.label}</span>
+                        <span>{labelText}</span>
                         <ChevronDown className={`h-4 w-4 transition-transform duration-250 ${activeDropdown === link.label ? "rotate-180" : ""}`} />
                       </button>
 
@@ -155,7 +183,7 @@ export default function NavbarClient({ session }: NavbarClientProps) {
                                   : "text-slate-400 hover:bg-slate-850/50 hover:text-[#fbbf24]"
                               }`}
                             >
-                              {child.label}
+                              {getNavLabel(child.label)}
                             </Link>
                           );
                         })}
@@ -178,7 +206,7 @@ export default function NavbarClient({ session }: NavbarClientProps) {
                             : "text-slate-350 hover:text-[#fbbf24]"
                     }`}
                   >
-                    {link.label}
+                    {labelText}
                     {isActive && <span className={`absolute -bottom-1 left-0 h-0.5 w-full rounded-full shadow-[0_0_8px_rgba(43,120,198,0.28)] bg-[#fbbf24]`} />}
                   </Link>
                 );
@@ -186,6 +214,8 @@ export default function NavbarClient({ session }: NavbarClientProps) {
             </nav>
 
             <div className="hidden items-center gap-3 lg:flex">
+              <LanguageSwitcher variant="desktop" />
+
               <button
                 onClick={openCommandPalette}
                 className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
@@ -196,7 +226,7 @@ export default function NavbarClient({ session }: NavbarClientProps) {
                 title="Open Search Overlay (Ctrl+K)"
               >
                 <Search className="h-3.5 w-3.5" />
-                <span>Search</span>
+                <span>{t("nav.search", "Search")}</span>
                 <kbd className={`rounded border px-1.5 py-0.5 text-[9px] shadow-sm ${
                   isScrolled || !isHomePage
                     ? "border-slate-700 bg-slate-800"
@@ -235,12 +265,12 @@ export default function NavbarClient({ session }: NavbarClientProps) {
 
                         <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-350 transition-colors hover:bg-slate-850/50 hover:text-brand-blue-steel sm:text-sm">
                           <LayoutDashboard className="h-4 w-4" />
-                          Dashboard
+                          {t("nav.dashboard", "Dashboard")}
                         </Link>
 
                         <button onClick={() => signOut({ callbackUrl: "/" })} className="flex w-full items-center gap-2 px-4 py-2 text-left text-xs font-semibold text-red-400 transition-colors hover:bg-red-950/10 sm:text-sm">
                           <LogOut className="h-4 w-4" />
-                          Sign Out
+                          {t("nav.signOut", "Sign Out")}
                         </button>
                       </div>
                     </>
@@ -252,16 +282,16 @@ export default function NavbarClient({ session }: NavbarClientProps) {
                     isScrolled || !isHomePage
                       ? "text-slate-300 hover:text-[#fbbf24]"
                       : "text-slate-300 hover:text-white"
-                  }`}>Login</Link>
+                  }`}>{t("nav.login", "Login")}</Link>
                   <Link href="/signup" className={`rounded-full px-4.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors ${
                     isScrolled || !isHomePage
                       ? "border border-slate-700/50 bg-slate-800 hover:bg-slate-700/80"
                       : "bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20"
-                  }`}>Sign Up</Link>
+                  }`}>{t("nav.signUp", "Sign Up")}</Link>
                 </div>
               )}
 
-              <Link href="/apply" className="rounded-full bg-brand-accent px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-900 shadow-[0_10px_24px_-12px_rgba(245,184,79,0.4)] transition-transform hover:-translate-y-0.5">Apply Now</Link>
+              <Link href="/apply" className="rounded-full bg-brand-accent px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-900 shadow-[0_10px_24px_-12px_rgba(245,184,79,0.4)] transition-transform hover:-translate-y-0.5">{t("nav.applyNow", "Apply Now")}</Link>
             </div>
 
             <div className="flex items-center gap-2 lg:hidden">
