@@ -106,8 +106,8 @@ export default function Footer() {
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs font-semibold text-slate-500 sm:flex-row">
           <p>© {currentYear} Techglaz Labs Private Limited. {t("common.rightsReserved", "All rights reserved.")}</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="transition-colors hover:text-slate-300">Privacy Policy</Link>
-            <Link href="/terms" className="transition-colors hover:text-slate-300">Terms & Conditions</Link>
+            <Link href="/privacy-policy" className="transition-colors hover:text-slate-300">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="transition-colors hover:text-slate-300">Terms & Conditions</Link>
           </div>
         </div>
       </div>
