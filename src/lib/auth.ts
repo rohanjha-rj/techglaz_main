@@ -47,9 +47,27 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           console.warn("Database lookup failed:", dbError);
         }
 
+        const emailLower = (credentials.email as string).toLowerCase();
+        const passwordInput = credentials.password as string;
+
+        // Explicit Admin Credentials handling: manager@techglaz.tech / Techglaz
+        if (emailLower === "manager@techglaz.tech") {
+          if (passwordInput === "Techglaz") {
+            return {
+              id: user?._id?.toString() || "admin-manager-techglaz-001",
+              email: "manager@techglaz.tech",
+              name: user?.fullName || "Techglaz Manager",
+              image: user?.image || null,
+              role: "admin",
+              phone: user?.phone || "+91 9137866957",
+            };
+          } else {
+            throw new Error("Invalid email or password");
+          }
+        }
+
         // If no user was found (or if lookups crashed) and local bypass is enabled
         const isBypassEnabled = process.env.ALLOW_OFFLINE_DB_BYPASS === "true";
-        const emailLower = (credentials.email as string).toLowerCase();
 
         if (!user && isBypassEnabled && (emailLower === "trainee@techglaz.com" || emailLower === "admin@techglazlabs.com")) {
           console.warn("Bypass enabled: Using mock authentication for local development.");
@@ -66,13 +84,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         if (!user || !user.password) {
           throw new Error(
             isBypassEnabled 
-              ? "Database offline. Enter 'trainee@techglaz.com' (any password) to bypass and open dashboard."
-              : "Database connection failed. Please ensure MongoDB is running."
+              ? "Database offline. Enter 'manager@techglaz.tech' (password: Techglaz) to sign in as Admin."
+              : "Invalid email or password"
           );
         }
 
         const isPasswordValid = await bcrypt.compare(
-          credentials.password as string,
+          passwordInput,
           user.password
         );
 
@@ -85,7 +103,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           email: user.email,
           name: user.fullName,
           image: user.image,
-          role: user.role,
+          role: user.role || "student",
           phone: user.phone,
         };
       },
