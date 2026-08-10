@@ -10,6 +10,7 @@ export interface GalleryItem {
   imageUrl: string;
   caption?: string;
   category?: string;
+  tags?: string[];
   order?: number;
   isActive?: boolean;
 }
@@ -199,12 +200,19 @@ export default function GallerySection() {
                   {/* Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300" />
 
-                  {/* Category Pill Tag */}
-                  {img.category && (
-                    <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-slate-950/80 text-brand-accent border border-brand-accent/20 backdrop-blur-md">
-                      {img.category}
-                    </span>
-                  )}
+                  {/* Category / Tags */}
+                  <div className="absolute top-4 left-4 z-10 flex flex-wrap gap-2">
+                    {img.category && (
+                      <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-slate-950/80 text-brand-accent border border-brand-accent/20 backdrop-blur-md">
+                        {img.category}
+                      </span>
+                    )}
+                    {img.tags && img.tags.slice(0, 2).map((tag) => (
+                      <span key={tag} className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.2em] bg-white/10 text-slate-100 border border-white/10 backdrop-blur-md">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
 
                   {/* Expand Icon Button */}
                   <div className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-950/60 border border-white/10 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm hover:scale-110">

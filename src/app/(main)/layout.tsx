@@ -1,6 +1,7 @@
 import React from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FooterGallerySection from "@/components/layout/FooterGallerySection";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import ScrollProgress from "@/components/shared/ScrollProgress";
 import BackToTop from "@/components/shared/BackToTop";
@@ -23,6 +24,9 @@ export default function MainLayout({
         {children}
       </main>
       
+      {/* Dynamic gallery section above footer */}
+      <FooterGallerySection />
+
       {/* Footer information */}
       <Footer />
 

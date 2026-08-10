@@ -5,13 +5,8 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
-import dbConnect from "@/lib/mongodb";
-import Application from "@/models/Application";
-import { dbFallback } from "@/lib/dbFallback";
-import PageHero from "@/components/shared/PageHero";
-import TraineeDashboard from "@/components/dashboard/TraineeDashboard";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { Sparkles, ImagePlus, ShieldCheck, Layers3 } from "lucide-react";
 
 export const revalidate = 0; // Disable caching for dashboard to ensure real-time application updates
 
@@ -24,80 +19,75 @@ export default async function DashboardPage() {
     redirect("/login?callbackUrl=/dashboard");
   }
 
-  const isAdmin = session.user.role === "admin" || session.user.email === "manager@techglaz.tech";
-
-  // 2. Fetch user's applications from DB
-  let applications: any[] = [];
-  try {
-    if (dbFallback.isFallback) {
-      applications = await dbFallback.findApplications(session.user.id || "", session.user.email || "");
-    } else {
-      const db = await dbConnect();
-      if (!db) {
-        applications = await dbFallback.findApplications(session.user.id || "", session.user.email || "");
-      } else {
-        applications = await Application.find({
-          $or: [
-            { userId: session.user.id },
-            { email: session.user.email?.toLowerCase() }
-          ]
-        }).sort({ createdAt: -1 });
-      }
-    }
-  } catch (error) {
-    console.error("Dashboard DB fetch error:", error);
-    
-    // Fallback mock data only if local bypass toggle is active in .env.local
-    if (process.env.ALLOW_OFFLINE_DB_BYPASS === "true") {
-      console.warn("Bypass enabled: Injecting local fallback mock data for trainee dashboard view.");
-      applications = [
-        {
-          _id: "mock-app-1",
-          referenceNumber: "TG-2026-0089",
-          course: "Advanced Full-Stack Web Development",
-          branch: "Ludhiana Center",
-          createdAt: new Date(),
-          status: "approved"
-        },
-        {
-          _id: "mock-app-2",
-          referenceNumber: "TG-2026-0124",
-          course: "AI & Machine Learning Masterclass",
-          branch: "Virtual Online",
-          createdAt: new Date(Date.now() - 86400000 * 3),
-          status: "pending"
-        }
-      ];
-    }
-  }
+  const isAdmin =
+    session.user.role === "admin" ||
+    session.user.email === "manager@techglaz.tech" ||
+    session.user.email === "manager@gmail.com";
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#020617] text-white">
-      <section className="py-12 bg-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8 animate-fade-in">
-          {/* Centered User Header */}
-          <div className="text-center space-y-4 pt-4">
-            <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-1.5 rounded-full inline-block">
-              Welcome Back {isAdmin ? "• ADMIN ACCESS" : ""}
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
-              {session.user.name || "Trainee"}
-            </h1>
+    <div className="flex min-h-screen flex-col bg-[#020617] text-white">
+      <section className="py-10 sm:py-14">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-[0_24px_60px_-30px_rgba(2,8,23,0.9)] backdrop-blur-xl sm:p-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl space-y-4">
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-emerald-400">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  {isAdmin ? "Admin Workspace" : "Dashboard"}
+                </span>
+                <div className="space-y-2">
+                  <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl">
+                    {session.user.name || "Welcome"}
+                  </h1>
+                  <p className="text-sm leading-relaxed text-slate-400 sm:text-base">
+                    {isAdmin
+                      ? "Manage landing-page gallery images, add new visuals, edit existing ones, and keep the homepage showcase up to date."
+                      : "Use this workspace to review your account and access the latest updates."}
+                  </p>
+                </div>
+              </div>
 
-            {isAdmin && (
-              <div className="pt-2">
+              {isAdmin ? (
                 <Link
                   href="/dashboard/admin-gallery"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition-all hover:scale-105"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-3 text-xs font-extrabold uppercase tracking-[0.24em] text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:scale-[1.02]"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  Manage Landing Page Gallery (Edit / Delete)
+                  <ImagePlus className="h-4 w-4" />
+                  Manage Gallery
                 </Link>
-              </div>
-            )}
+              ) : (
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-400">
+                  Access is limited to your account workspace.
+                </div>
+              )}
+            </div>
           </div>
 
-          <TraineeDashboard session={session} initialApplications={applications} />
+          {isAdmin && (
+            <div className="grid gap-4 rounded-[2rem] border border-white/10 bg-slate-900/60 p-6 shadow-[0_20px_45px_-28px_rgba(2,8,23,0.9)] backdrop-blur-xl md:grid-cols-3">
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+                <div className="mb-3 inline-flex rounded-2xl border border-amber-400/20 bg-amber-400/10 p-2 text-amber-300">
+                  <ImagePlus className="h-4 w-4" />
+                </div>
+                <h2 className="text-lg font-bold text-white">Add New Images</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">Upload multiple gallery images with titles, tags, and descriptions for the landing page.</p>
+              </div>
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+                <div className="mb-3 inline-flex rounded-2xl border border-sky-400/20 bg-sky-400/10 p-2 text-sky-300">
+                  <Layers3 className="h-4 w-4" />
+                </div>
+                <h2 className="text-lg font-bold text-white">Edit or Reorder</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">Update visuals, change categories, and keep the gallery content fresh and relevant.</p>
+              </div>
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+                <div className="mb-3 inline-flex rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-2 text-emerald-300">
+                  <ShieldCheck className="h-4 w-4" />
+                </div>
+                <h2 className="text-lg font-bold text-white">Show on Homepage</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">Toggle visibility so approved images appear instantly on the landing page and footer gallery section.</p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </div>

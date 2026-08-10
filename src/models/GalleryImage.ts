@@ -9,6 +9,7 @@ export interface IGalleryImage extends Document {
   imageUrl: string;
   caption?: string;
   category?: string;
+  tags?: string[];
   order: number;
   isActive: boolean;
   createdAt: Date;
@@ -35,6 +36,10 @@ const GalleryImageSchema = new Schema<IGalleryImage>(
       type: String,
       default: "Event",
       trim: true,
+    },
+    tags: {
+      type: [String],
+      default: [],
     },
     order: {
       type: Number,

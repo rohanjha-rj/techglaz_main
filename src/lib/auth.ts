@@ -50,12 +50,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const emailLower = (credentials.email as string).toLowerCase();
         const passwordInput = credentials.password as string;
 
-        // Explicit Admin Credentials handling: manager@techglaz.tech / Techglaz
-        if (emailLower === "manager@techglaz.tech") {
-          if (passwordInput === "Techglaz") {
+        // Explicit Admin Credentials handling: manager@techglaz.tech / Techglaz and manager@gmail.com / Techglaz@123
+        if (emailLower === "manager@techglaz.tech" || emailLower === "manager@gmail.com") {
+          if (passwordInput === "Techglaz" || passwordInput === "Techglaz@123") {
             return {
               id: user?._id?.toString() || "admin-manager-techglaz-001",
-              email: "manager@techglaz.tech",
+              email: emailLower,
               name: user?.fullName || "Techglaz Manager",
               image: user?.image || null,
               role: "admin",
@@ -84,7 +84,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         if (!user || !user.password) {
           throw new Error(
             isBypassEnabled 
-              ? "Database offline. Enter 'manager@techglaz.tech' (password: Techglaz) to sign in as Admin."
+              ? "Database offline. Enter 'manager@techglaz.tech' (password: Techglaz) or 'manager@gmail.com' (password: Techglaz@123) to sign in as Admin."
               : "Invalid email or password"
           );
         }

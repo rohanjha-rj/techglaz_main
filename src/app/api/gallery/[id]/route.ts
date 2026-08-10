@@ -14,7 +14,11 @@ export async function PUT(
 ) {
   try {
     const session = await auth();
-    if (session?.user?.role !== "admin" && session?.user?.email !== "manager@techglaz.tech") {
+    if (
+      session?.user?.role !== "admin" &&
+      session?.user?.email !== "manager@techglaz.tech" &&
+      session?.user?.email !== "manager@gmail.com"
+    ) {
       return NextResponse.json(
         { success: false, error: "Unauthorized access" },
         { status: 401 }
@@ -23,6 +27,9 @@ export async function PUT(
 
     const { id } = await params;
     const body = await req.json();
+    if (body.tags && !Array.isArray(body.tags)) {
+      body.tags = [];
+    }
 
     const db = await dbConnect();
     if (!db || dbFallback.isFallback) {
@@ -54,7 +61,11 @@ export async function DELETE(
 ) {
   try {
     const session = await auth();
-    if (session?.user?.role !== "admin" && session?.user?.email !== "manager@techglaz.tech") {
+    if (
+      session?.user?.role !== "admin" &&
+      session?.user?.email !== "manager@techglaz.tech" &&
+      session?.user?.email !== "manager@gmail.com"
+    ) {
       return NextResponse.json(
         { success: false, error: "Unauthorized access" },
         { status: 401 }

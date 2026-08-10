@@ -36,10 +36,12 @@ if (!global.mongooseCache) {
 }
 
 async function dbConnect(): Promise<typeof mongoose | null> {
+  if (dbFallback.isFallback) {
+    return null;
+  }
+
   if (!MONGODB_URI) {
-    console.warn(
-      "[DB] MONGODB_URI is not defined. Using local JSON fallback."
-    );
+    console.warn("[DB] MONGODB_URI is not defined. Using local JSON fallback.");
     dbFallback.setFallbackMode(true);
     return null;
   }
@@ -65,9 +67,8 @@ async function dbConnect(): Promise<typeof mongoose | null> {
     cached.conn = await cached.promise;
   } catch (e: any) {
     cached.promise = null;
-    console.error(
-      `[DB] MongoDB connection failed: ${e.message || e}. Falling back to local JSON database.`
-    );
+    const message = e?.message || String(e || "unknown error");
+    console.warn(`[DB] MongoDB connection failed: ${message}. Using local JSON fallback.`);
     dbFallback.setFallbackMode(true);
     return null;
   }

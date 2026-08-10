@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { 
   Plus, Edit2, Trash2, Eye, EyeOff, Image as ImageIcon, 
-  Loader2, Check, AlertCircle, RefreshCw, Sparkles, ExternalLink, ArrowLeft 
+  Loader2, Check, AlertCircle, RefreshCw, Sparkles, ExternalLink, ArrowLeft, X 
 } from "lucide-react";
 import Link from "next/link";
 import { GalleryItem } from "../home/GallerySection";
@@ -25,6 +25,12 @@ export default function AdminGallery() {
     order: 0,
     isActive: true,
   });
+  const [batchUrls, setBatchUrls] = useState<string[]>([]);
+  const [batchInput, setBatchInput] = useState("");
+  const [uploadedImageUrls, setUploadedImageUrls] = useState<string[]>([]);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [tagInput, setTagInput] = useState("");
 
   // Delete confirmation modal state
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
@@ -59,6 +65,10 @@ export default function AdminGallery() {
       order: images.length + 1,
       isActive: true,
     });
+    setBatchUrls([]);
+    setBatchInput("");
+    setUploadedImageUrls([]);
+    setSelectedFiles([]);
     setIsFormOpen(true);
     setMessage(null);
   };
@@ -73,41 +83,146 @@ export default function AdminGallery() {
       order: item.order ?? 0,
       isActive: item.isActive ?? true,
     });
+    setBatchUrls([]);
+    setBatchInput("");
+    setUploadedImageUrls([]);
+    setSelectedFiles([]);
+    setSelectedTags(item.tags || []);
+    setTagInput("");
     setIsFormOpen(true);
     setMessage(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.title.trim() || !formData.imageUrl.trim()) {
-      setMessage({ type: "error", text: "Title and Image URL are required." });
+  const addTagsFromInput = () => {
+    const parsedTags = tagInput
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter(Boolean);
+
+    if (!parsedTags.length) {
+      setMessage({ type: "error", text: "Enter at least one tag name." });
       return;
     }
+
+    setSelectedTags((prev) => Array.from(new Set([...prev, ...parsedTags])));
+    setTagInput("");
+    setMessage(null);
+  };
+
+  const removeTag = (tagToRemove: string) => {
+    setSelectedTags((prev) => prev.filter((tag) => tag !== tagToRemove));
+  };
+
+  const handleFileSelection = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    try {
+      const readers = files.map(
+        (file) =>
+          new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result as string);
+            reader.onerror = () => reject(new Error("Failed to read selected image file."));
+            reader.readAsDataURL(file);
+          })
+      );
+
+      const dataUrls = await Promise.all(readers);
+      setSelectedFiles(files);
+      setUploadedImageUrls(dataUrls);
+      setBatchUrls(dataUrls);
+      setFormData((prev) => ({ ...prev, imageUrl: dataUrls[0] || prev.imageUrl }));
+      setMessage({ type: "success", text: `${files.length} image${files.length > 1 ? "s" : ""} ready to upload.` });
+    } catch (err: any) {
+      setMessage({ type: "error", text: err.message || "Unable to read selected image file." });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const urlsToPublish = editingId
+      ? [uploadedImageUrls[0] || formData.imageUrl.trim()]
+      : uploadedImageUrls.length > 0
+        ? uploadedImageUrls.filter(Boolean)
+        : batchUrls.length > 0
+          ? batchUrls.filter(Boolean)
+          : [formData.imageUrl.trim()];
+
+    if (editingId) {
+      if (!formData.title.trim() || !(uploadedImageUrls[0] || formData.imageUrl.trim())) {
+        setMessage({ type: "error", text: "Title and Image URL are required." });
+        return;
+      }
+    } else if (urlsToPublish.length === 0) {
+      setMessage({ type: "error", text: "Please add at least one image URL." });
+      return;
+    }
+
+    const tagsToSave = selectedTags.map((tag) => tag.trim()).filter(Boolean);
 
     setActionPending(true);
     setMessage(null);
 
     try {
-      const url = editingId ? `/api/gallery/${editingId}` : "/api/gallery";
-      const method = editingId ? "PUT" : "POST";
+      if (editingId) {
+        const payload = {
+          ...formData,
+          imageUrl: uploadedImageUrls[0] || formData.imageUrl.trim(),
+          tags: tagsToSave,
+        };
 
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const json = await res.json();
-
-      if (json.success) {
-        setMessage({
-          type: "success",
-          text: editingId ? "Gallery image updated successfully!" : "New image added to gallery!",
+        const res = await fetch(`/api/gallery/${editingId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
         });
-        setIsFormOpen(false);
-        fetchAdminGallery();
+        const json = await res.json();
+        if (json.success) {
+          setMessage({ type: "success", text: "Gallery image updated successfully!" });
+          setIsFormOpen(false);
+          fetchAdminGallery();
+        } else {
+          setMessage({ type: "error", text: json.error || "Operation failed." });
+        }
+        return;
+      }
+
+      const payloads = urlsToPublish.map((url, idx) => ({
+        title: formData.title.trim() || `Gallery image ${idx + 1}`,
+        imageUrl: url,
+        caption: formData.caption.trim() || "",
+        category: formData.category || "Event",
+        order: formData.order + idx,
+        isActive: formData.isActive,
+        tags: tagsToSave,
+      }));
+
+      const results = [] as any[];
+      for (const payload of payloads) {
+        const res = await fetch("/api/gallery", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        results.push(json);
+      }
+
+      const failed = results.find((item) => !item.success);
+      if (failed) {
+        setMessage({ type: "error", text: failed.error || "Some images could not be uploaded." });
       } else {
-        setMessage({ type: "error", text: json.error || "Operation failed." });
+        setMessage({ type: "success", text: `Published ${payloads.length} image${payloads.length > 1 ? "s" : ""} to the gallery.` });
+        setIsFormOpen(false);
+        setBatchUrls([]);
+        setBatchInput("");
+        setUploadedImageUrls([]);
+        setSelectedFiles([]);
+        setSelectedTags([]);
+        setTagInput("");
+        fetchAdminGallery();
       }
     } catch (err: any) {
       setMessage({ type: "error", text: err.message || "An unexpected error occurred." });
@@ -158,7 +273,7 @@ export default function AdminGallery() {
   return (
     <div className="space-y-8 p-4 sm:p-8 max-w-7xl mx-auto">
       {/* Top Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+      <div className="flex flex-col gap-4 border-b border-slate-800 pb-6 md:flex-row md:items-center md:justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-brand-accent uppercase tracking-widest mb-1">
             <Sparkles className="w-4 h-4" />
@@ -172,7 +287,7 @@ export default function AdminGallery() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link
             href="/dashboard"
             className="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold flex items-center gap-2 transition-all"
@@ -212,7 +327,7 @@ export default function AdminGallery() {
       {/* Add / Edit Form Modal */}
       {isFormOpen && (
         <div className="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 max-w-2xl w-full shadow-2xl space-y-6 max-h-[95vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <ImageIcon className="w-5 h-5 text-brand-accent" />
@@ -227,14 +342,70 @@ export default function AdminGallery() {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              {!editingId ? (
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-brand-accent">Bulk upload</p>
+                      <p className="text-xs text-slate-400">Add one or many images at once.</p>
+                    </div>
+                    <span className="rounded-full border border-slate-700 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      {batchUrls.length || 1} image{(batchUrls.length || 1) > 1 ? "s" : ""}
+                    </span>
+                  </div>
+
+                  <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                    Paste image URLs (one per line)
+                  </label>
+                  <textarea
+                    rows={5}
+                    value={batchInput}
+                    onChange={(e) => setBatchInput(e.target.value)}
+                    placeholder="https://images.unsplash.com/...\nhttps://example.com/photo.jpg"
+                    className="w-full bg-slate-900/70 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-accent/50"
+                  />
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const urls = batchInput
+                          .split(/\n|,/)
+                          .map((item) => item.trim())
+                          .filter(Boolean);
+                        setBatchUrls(urls);
+                        setUploadedImageUrls([]);
+                        setSelectedFiles([]);
+                        setFormData({ ...formData, imageUrl: urls[0] || formData.imageUrl });
+                        setMessage(null);
+                      }}
+                      className="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold text-slate-300 hover:border-brand-accent/40 hover:text-white"
+                    >
+                      Parse URLs
+                    </button>
+                    {batchUrls.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBatchUrls([]);
+                          setBatchInput("");
+                          setFormData({ ...formData, imageUrl: "" });
+                        }}
+                        className="rounded-xl border border-red-900/40 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-950/30"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : null}
+
               {/* Title */}
               <div>
                 <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                  Title *
+                  Title {editingId ? "*" : "(optional for bulk upload)"}
                 </label>
                 <input
                   type="text"
-                  required
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. VLSI Lab Masterclass 2026"
@@ -242,28 +413,62 @@ export default function AdminGallery() {
                 />
               </div>
 
-              {/* Image URL */}
-              <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                  Direct Image URL *
+              {/* Image URL / Device Upload */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  {editingId ? "Image *" : "Image source"}
                 </label>
-                <input
-                  type="url"
-                  required
-                  value={formData.imageUrl}
-                  onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                  placeholder="https://images.unsplash.com/..."
-                  className="w-full bg-slate-800/60 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-accent/50"
-                />
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 hover:border-brand-accent/40 hover:text-white">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        multiple={!editingId}
+                        className="hidden"
+                        onChange={handleFileSelection}
+                      />
+                      Upload from phone/computer
+                    </label>
+                    <span className="text-[11px] text-slate-500">or paste an image URL below</span>
+                  </div>
+                  <input
+                    type="url"
+                    value={formData.imageUrl}
+                    onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+                    placeholder="https://images.unsplash.com/..."
+                    className="w-full bg-slate-800/60 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-accent/50"
+                  />
+                  {(selectedFiles.length > 0 || uploadedImageUrls.length > 0) && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] text-emerald-400">
+                        {selectedFiles.length} file{selectedFiles.length > 1 ? "s" : ""} selected for upload
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedFiles([]);
+                          setUploadedImageUrls([]);
+                          setBatchUrls([]);
+                          setFormData((prev) => ({ ...prev, imageUrl: "" }));
+                        }}
+                        className="text-[11px] font-semibold text-red-400 hover:text-red-300"
+                      >
+                        Clear selected files
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Live Preview Thumbnail */}
-              {formData.imageUrl.trim() && (
+              {(uploadedImageUrls[0] || formData.imageUrl.trim()) && (
                 <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-2">Live Preview:</span>
                   <div className="aspect-[16/9] rounded-lg overflow-hidden bg-slate-900 border border-slate-800 relative">
                     <img
-                      src={formData.imageUrl}
+                      src={uploadedImageUrls[0] || formData.imageUrl}
                       alt="Preview"
                       className="w-full h-full object-cover"
                       onError={(e) => {
@@ -273,6 +478,46 @@ export default function AdminGallery() {
                   </div>
                 </div>
               )}
+
+              {/* Tags */}
+              <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-3 sm:p-4 space-y-3">
+                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  Manual Tags
+                </label>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <input
+                    type="text"
+                    value={tagInput}
+                    onChange={(e) => setTagInput(e.target.value)}
+                    placeholder="AI, workshop, campus"
+                    className="w-full bg-slate-800/60 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-accent/50"
+                  />
+                  <button
+                    type="button"
+                    onClick={addTagsFromInput}
+                    className="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold text-slate-300 hover:border-brand-accent/40 hover:text-white"
+                  >
+                    Add Tag
+                  </button>
+                </div>
+                {selectedTags.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {selectedTags.map((tag) => (
+                      <span key={tag} className="inline-flex items-center gap-2 rounded-full border border-brand-accent/30 bg-brand-accent/10 px-3 py-1 text-[11px] font-semibold text-brand-accent">
+                        {tag}
+                        <button
+                          type="button"
+                          onClick={() => removeTag(tag)}
+                          className="rounded-full p-0.5 text-brand-accent/80 hover:bg-brand-accent/20"
+                          aria-label={`Remove ${tag}`}
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               {/* Category & Order */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -420,7 +665,7 @@ export default function AdminGallery() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
           {images.map((item) => (
             <div
               key={item._id}
@@ -459,6 +704,15 @@ export default function AdminGallery() {
                   <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">{item.caption}</p>
                 ) : (
                   <p className="text-xs text-slate-600 italic">No description provided</p>
+                )}
+                {item.tags && item.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {item.tags.slice(0, 4).map((tag) => (
+                      <span key={tag} className="rounded-full border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 )}
               </div>
 
