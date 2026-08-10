@@ -10,6 +10,8 @@ import Application from "@/models/Application";
 import { dbFallback } from "@/lib/dbFallback";
 import PageHero from "@/components/shared/PageHero";
 import TraineeDashboard from "@/components/dashboard/TraineeDashboard";
+import Link from "next/link";
+import { Sparkles } from "lucide-react";
 
 export const revalidate = 0; // Disable caching for dashboard to ensure real-time application updates
 
@@ -21,6 +23,8 @@ export default async function DashboardPage() {
   if (!session || !session.user) {
     redirect("/login?callbackUrl=/dashboard");
   }
+
+  const isAdmin = session.user.role === "admin" || session.user.email === "manager@techglaz.tech";
 
   // 2. Fetch user's applications from DB
   let applications: any[] = [];
@@ -74,11 +78,23 @@ export default async function DashboardPage() {
           {/* Centered User Header */}
           <div className="text-center space-y-4 pt-4">
             <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-1.5 rounded-full inline-block">
-              Welcome Back
+              Welcome Back {isAdmin ? "• ADMIN ACCESS" : ""}
             </span>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
               {session.user.name || "Trainee"}
             </h1>
+
+            {isAdmin && (
+              <div className="pt-2">
+                <Link
+                  href="/dashboard/admin-gallery"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition-all hover:scale-105"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Manage Landing Page Gallery (Edit / Delete)
+                </Link>
+              </div>
+            )}
           </div>
 
           <TraineeDashboard session={session} initialApplications={applications} />

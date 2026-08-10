@@ -131,5 +131,56 @@ export const dbFallback = {
     (db as any).contacts.push(newContact);
     writeDb(db);
     return newContact;
+  },
+
+  async getGalleryImages() {
+    const db = readDb();
+    const images = (db as any).gallery || [];
+    return images;
+  },
+
+  async createGalleryImage(data: any) {
+    const db = readDb();
+    const id = Math.random().toString(36).substring(2, 9);
+    const newImage = {
+      _id: id,
+      id: id,
+      title: data.title,
+      imageUrl: data.imageUrl,
+      caption: data.caption || "",
+      category: data.category || "Event",
+      order: data.order ?? 0,
+      isActive: data.isActive ?? true,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    if (!(db as any).gallery) (db as any).gallery = [];
+    (db as any).gallery.push(newImage);
+    writeDb(db);
+    return newImage;
+  },
+
+  async updateGalleryImage(id: string, data: any) {
+    const db = readDb();
+    if (!(db as any).gallery) (db as any).gallery = [];
+    const index = (db as any).gallery.findIndex((img: any) => img._id === id || img.id === id);
+    if (index !== -1) {
+      (db as any).gallery[index] = {
+        ...(db as any).gallery[index],
+        ...data,
+        updatedAt: new Date().toISOString(),
+      };
+      writeDb(db);
+      return (db as any).gallery[index];
+    }
+    return null;
+  },
+
+  async deleteGalleryImage(id: string) {
+    const db = readDb();
+    if (!(db as any).gallery) (db as any).gallery = [];
+    (db as any).gallery = (db as any).gallery.filter((img: any) => img._id !== id && img.id !== id);
+    writeDb(db);
+    return true;
   }
 };

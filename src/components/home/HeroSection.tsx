@@ -150,24 +150,6 @@ export default function HeroSection() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white"><Rocket className="h-5 w-5" /></div>
             </div>
           </motion.div>
-
-          {/* Marquee showing on both mobile and desktop */}
-          <div className="w-full mt-16 overflow-hidden relative shadow-2xl shadow-blue-500/10 -mx-4 w-[100vw]">
-            <motion.div 
-              className="flex w-max whitespace-nowrap bg-brand-accent text-slate-950 font-black uppercase tracking-widest text-[12px] items-center border-y-[3px] border-black/80 py-3 shadow-[0_0_15px_rgba(245,184,79,0.3)]"
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{ ease: "linear", duration: 9, repeat: Infinity }}
-            >
-              {[...Array(6)].map((_, i) => (
-                <React.Fragment key={i}>
-                  <span className="mx-3 text-[14px] drop-shadow-sm">🚀</span> 
-                  <span className="drop-shadow-sm">HACKATHON COMING SOON</span> 
-                  <span className="mx-3 text-[14px] drop-shadow-sm">🔥</span> 
-                  <span className="drop-shadow-sm">TECHGLAZ LABS</span>
-                </React.Fragment>
-              ))}
-            </motion.div>
-          </div>
         </div>
       </section>
     );
