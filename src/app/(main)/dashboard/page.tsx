@@ -21,8 +21,7 @@ export default async function DashboardPage() {
 
   const isAdmin =
     session.user.role === "admin" ||
-    session.user.email === "manager@techglaz.tech" ||
-    session.user.email === "manager@gmail.com";
+    session.user.email === "manager@techglaz.com";
 
   return (
     <div className="flex min-h-screen flex-col bg-[#020617] text-white">

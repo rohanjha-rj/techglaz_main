@@ -16,8 +16,7 @@ export async function PUT(
     const session = await auth();
     if (
       session?.user?.role !== "admin" &&
-      session?.user?.email !== "manager@techglaz.tech" &&
-      session?.user?.email !== "manager@gmail.com"
+      session?.user?.email !== "manager@techglaz.com"
     ) {
       return NextResponse.json(
         { success: false, error: "Unauthorized access" },
@@ -63,8 +62,7 @@ export async function DELETE(
     const session = await auth();
     if (
       session?.user?.role !== "admin" &&
-      session?.user?.email !== "manager@techglaz.tech" &&
-      session?.user?.email !== "manager@gmail.com"
+      session?.user?.email !== "manager@techglaz.com"
     ) {
       return NextResponse.json(
         { success: false, error: "Unauthorized access" },
