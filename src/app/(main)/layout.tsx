@@ -5,6 +5,7 @@ import FooterGallerySection from "@/components/layout/FooterGallerySection";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import ScrollProgress from "@/components/shared/ScrollProgress";
 import BackToTop from "@/components/shared/BackToTop";
+import InternshipMarquee from "@/components/layout/InternshipMarquee";
 
 export default function MainLayout({
   children,
@@ -15,6 +16,9 @@ export default function MainLayout({
     <>
       {/* Top scroll progress indicator */}
       <ScrollProgress />
+
+      {/* Bihar Engineering University Internship Marquee Announcement */}
+      <InternshipMarquee />
 
       {/* Header Navigation */}
       <Navbar />
